@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your Name — Portfolio</title>
+<style>
+  :root{--bg:#fff;--card:#f7f7f9;--accent:#0ea5e9;--text:#111}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:var(--text);line-height:1.5}
+  header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:linear-gradient(90deg,var(--accent),#06b6d4);color:#fff}
+  .logo{font-weight:700}
+  nav a{color:#fff;text-decoration:none;margin-left:1rem}
+  .hero{padding:3rem 1.5rem;text-align:center}
+  .hero h1{margin:.3rem 0;font-size:clamp(1.6rem,3vw,2.6rem)}
+  .grid{display:grid;gap:1rem;padding:1.5rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card);padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+  .card h3{margin:.2rem 0}
+  .tags{margin-top:.6rem;font-size:.85rem;color:#333}
+  footer{padding:1rem;text-align:center;color:#666;border-top:1px solid #eee}
+  .btn{background:var(--accent);color:#fff;padding:.5rem .8rem;border-radius:8px;border:none;cursor:pointer}
+  .topbar{display:flex;gap:.5rem;align-items:center}
+  .dark{--bg:#0b1020;--card:#0f1724;--text:#e6eef8}
+  @media (max-width:520px){header{flex-direction:column;gap:.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Your Name</div>
+  <div class="topbar">
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="mode" class="btn" title="Toggle dark">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Hi — I’m Your Name</h1>
+  <p>A short one-line description: (e.g., Chemical engineer & web hobbyist building tools and guides.)</p>
+</section>
+
+<section id="projects" style="max-width:1100px;margin:auto">
+  <h2 style="padding:0 1.5rem">Projects</h2>
+  <div class="grid" id="projectGrid"></div>
+</section>
+
+<section id="about" style="max-width:900px;margin:2rem auto;padding:0 1.5rem">
+  <h2>About</h2>
+  <p>Write a short paragraph about yourself, what you do, and what you’re looking for.</p>
+</section>
+
+<section id="contact" style="max-width:700px;margin:2rem auto;padding:0 1.5rem">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+  <p>Or add a contact form service like Formspree, Getform or Netlify Forms for submissions.</p>
+</section>
+
+<footer>
+  Built with ❤️ — <small>Hosted on GitHub Pages</small>
+</footer>
+
+<script>
+  // Simple project data (edit/add your projects)
+  const projects = [
+    {title:"Project A", desc:"Short project summary.", link:"#", tags:["JS","Design"]},
+    {title:"Project B", desc:"Short project summary.", link:"#", tags:["Python","Simulation"]},
+    {title:"Project C", desc:"Short project summary.", link:"#", tags:["Data","Visualization"]}
+  ];
+  const grid = document.getElementById('projectGrid');
+  projects.forEach(p=>{
+    const el = document.createElement('div');
+    el.className='card';
+    el.innerHTML = `<h3>${p.title}</h3>
+                    <p>${p.desc}</p>
+                    <div class="tags">${p.tags.join(' · ')}</div>
+                    <p style="margin-top:.6rem"><a class="btn" href="${p.link}" target="_blank">View</a></p>`;
+    grid.appendChild(el);
+  });
+
+  // Dark mode toggle (simple)
+  const btn = document.getElementById('mode');
+  btn.addEventListener('click', ()=>{
+    document.documentElement.classList.toggle('dark');
+  });
+</script>
+</body>
+</html>
